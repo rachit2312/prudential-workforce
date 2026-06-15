@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CitySky Business Metrics & AI Observability Dashboard</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2e;--panel2:#10243d;--line:#213959;--text:#eef6ff;--muted:#9eb4ca;--accent:#35a7ff;--accent2:#7c4dff;--good:#36d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 55px rgba(0,0,0,.35);--radius:22px}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 0 0,#154575 0,#07111f 33%,#050912 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:1500px;margin:0 auto;padding:34px 22px 70px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch;margin-bottom:22px}.card{background:linear-gradient(180deg,rgba(16,36,61,.94),rgba(10,22,38,.94));border:1px solid rgba(110,160,210,.18);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}.hero h1{font-size:47px;line-height:1.02;margin:8px 0 12px;letter-spacing:-1.8px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#8ed1ff;font-weight:800}.sub{color:var(--muted);font-size:17px;line-height:1.55;max-width:900px}.pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.pill{border:1px solid rgba(142,209,255,.25);background:rgba(53,167,255,.09);padding:9px 12px;border-radius:999px;color:#cbeaff;font-size:13px}.status{display:grid;gap:12px}.status .big{font-size:38px;font-weight:850;letter-spacing:-1px}.label{color:var(--muted);font-size:13px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.kpi{padding:18px}.kpi .num{font-size:32px;font-weight:850;margin:7px 0}.kpi .delta{font-size:12px;color:var(--good)}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}.section{margin-top:28px}.section h2{font-size:26px;margin:0 0 6px}.section p{margin:0 0 16px;color:var(--muted)}h3{margin:0 0 10px;font-size:17px}canvas{width:100%!important;height:310px!important}.mini canvas{height:250px!important}.tablewrap{overflow:auto;border-radius:16px;border:1px solid rgba(110,160,210,.18)}table{width:100%;border-collapse:collapse;min-width:1050px;background:rgba(8,18,31,.55)}th,td{padding:12px 13px;border-bottom:1px solid rgba(110,160,210,.12);font-size:13px;text-align:left;vertical-align:top}th{color:#b9d9f6;background:rgba(53,167,255,.08);position:sticky;top:0}.tag{border-radius:999px;padding:4px 8px;font-size:12px;display:inline-block}.green{background:rgba(54,211,153,.13);color:#7cf0bd}.yellow{background:rgba(251,191,36,.13);color:#ffd76e}.red{background:rgba(251,113,133,.13);color:#ff9aad}.blue{background:rgba(53,167,255,.13);color:#9ed8ff}.purple{background:rgba(124,77,255,.13);color:#c7b7ff}.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}.control{background:rgba(8,18,31,.55);border:1px solid rgba(110,160,210,.18);border-radius:16px;padding:12px}.control input{width:100%}.control b{display:block;font-size:12px;color:#cceaff;margin-bottom:6px}.roi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.footer{margin-top:28px;color:#8ea7bd;font-size:12px;text-align:center}.info{font-size:12px;color:#9eb4ca;line-height:1.45;margin-top:8px}.divider{height:1px;background:rgba(110,160,210,.16);margin:16px 0}.metric-list{display:grid;gap:11px}.metric-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(110,160,210,.12)}.metric-row:last-child{border-bottom:0}.metric-row b{font-size:14px}.metric-row span{font-size:13px;color:#c4d7e9;text-align:right}.bar{height:9px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}.note{border-left:3px solid var(--accent);padding:12px 14px;background:rgba(53,167,255,.08);border-radius:12px;color:#cfe9ff;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.45}.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.tile{padding:14px;background:rgba(8,18,31,.45);border:1px solid rgba(110,160,210,.14);border-radius:16px}.tile b{display:block;font-size:18px;margin-top:4px}.tile span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}@media(max-width:1100px){.hero,.grid2,.grid3,.grid4,.controls,.roi,.tiles{grid-template-columns:1fr}.hero h1{font-size:36px}table{min-width:900px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="card">
+        <div class="eyebrow">CitySky Command Center</div>
+        <h1>Business Metrics & AI Observability Dashboard</h1>
+        <div class="sub">Executive-ready control plane for CitySky: advisor adoption, workflow conversion, net-new-investment-assets influence, servicing efficiency, model quality, retrieval health, guardrail outcomes, latency, cost, incidents, and governance readiness.</div>
+        <div class="pillrow"><span class="pill">MVP1 Audio Pilot</span><span class="pill">Advisor Copilot</span><span class="pill">Meeting Intelligence</span><span class="pill">Next-Best-Action</span><span class="pill">RAG + Agent Orchestration</span><span class="pill">Guardrails + Human Review</span></div>
+      </div>
+      <div class="card status">
+        <div><div class="label">Overall CitySky Health</div><div class="big">87 / 100</div><span class="tag green">Pilot on track</span> <span class="tag yellow">Scale readiness watch</span></div>
+        <div class="divider"></div>
+        <div class="metric-row"><b>Last refresh</b><span>Jun 14, 2026 · 11:00 PM ET</span></div>
+        <div class="metric-row"><b>Data posture</b><span>Synthetic demo values; replace with approved production feeds</span></div>
+        <div class="metric-row"><b>North Star</b><span>Advisor productivity → client engagement → NNIA influence</span></div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="card kpi"><div class="label">Pilot Advisors</div><div class="num">5</div><div class="delta">MVP1 audio-only cohort live</div></div>
+      <div class="card kpi"><div class="label">Weekly Active Advisors</div><div class="num">82%</div><div class="delta">+14 pts vs prior month</div></div>
+      <div class="card kpi"><div class="label">Avg Time Saved / Advisor</div><div class="num">2.6h</div><div class="delta">weekly estimate from sessions</div></div>
+      <div class="card kpi"><div class="label">NNIA Influence</div><div class="num">$18.4M</div><div class="delta">pipeline influenced, not booked revenue</div></div>
+    </div>
+
+    <div class="section">
+      <h2>Executive Business Scorecard</h2>
+      <p>Converts CitySky activity into leadership metrics: adoption, workflow conversion, advisor leverage, client engagement, and business influence.</p>
+      <div class="grid2">
+        <div class="card mini"><h3>Advisor Adoption by Cohort</h3><canvas id="adoption"></canvas><p class="info">Weekly active advisors divided by eligible advisors. Lower scaled-advisor adoption suggests enablement, workflow fit, or trust gap.</p></div>
+        <div class="card mini"><h3>CitySky Funnel: Session → Business Action</h3><canvas id="funnel"></canvas><p class="info">Tracks conversion from AI interaction into accepted insight, CRM update, client outreach, portfolio review, and opportunity creation.</p></div>
+        <div class="card mini"><h3>Net New Investment Assets Influence</h3><canvas id="nnia"></canvas><p class="info">Illustrative attribution model for opportunities where CitySky supported meeting prep, insight generation, outreach, or next-best action.</p></div>
+        <div class="card mini"><h3>Servicing Cost Impact by Workflow</h3><canvas id="service"></canvas><p class="info">Estimated reduction in manual preparation, summarization, research, drafting, and supervisory review effort.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>CitySky Workflow Metrics</h2>
+      <p>Separates AI usage from actual workflow completion so the dashboard does not overstate value from prompts alone.</p>
+      <div class="grid3">
+        <div class="card"><h3>Meeting Prep</h3><div class="metric-list"><div class="metric-row"><b>Prep packs generated</b><span>318 this month</span></div><div class="metric-row"><b>Accepted without edits</b><span>63%</span></div><div class="metric-row"><b>Avg prep time saved</b><span>18 min / meeting</span></div><div class="metric-row"><b>Top gap</b><span>portfolio-context freshness</span></div></div><div class="bar"><i style="width:78%"></i></div><p class="small">Value thesis: reduce advisor prep burden while improving relevance of client conversations.</p></div>
+        <div class="card"><h3>Client Follow-up</h3><div class="metric-list"><div class="metric-row"><b>Draft follow-ups</b><span>421 this month</span></div><div class="metric-row"><b>Advisor acceptance</b><span>71%</span></div><div class="metric-row"><b>CRM notes posted</b><span>284</span></div><div class="metric-row"><b>Top gap</b><span>tone customization</span></div></div><div class="bar"><i style="width:71%"></i></div><p class="small">Value thesis: convert conversations into timely, compliant, relationship-building actions.</p></div>
+        <div class="card"><h3>Next-Best-Action</h3><div class="metric-list"><div class="metric-row"><b>NBA cards shown</b><span>742</span></div><div class="metric-row"><b>Actions accepted</b><span>39%</span></div><div class="metric-row"><b>Portfolio review triggers</b><span>96</span></div><div class="metric-row"><b>Top gap</b><span>explainability of recommendation</span></div></div><div class="bar"><i style="width:52%"></i></div><p class="small">Value thesis: shift CitySky from productivity tool to revenue-aligned advisor cockpit.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>AI Observability</h2>
+      <p>Production signals for model behavior, retrieval accuracy, safety, reliability, latency, and unit economics.</p>
+      <div class="grid2">
+        <div class="card"><h3>Latency by Pipeline Stage</h3><canvas id="latency"></canvas></div>
+        <div class="card"><h3>Quality & Safety Scorecard</h3><canvas id="quality"></canvas></div>
+        <div class="card"><h3>Guardrail Outcomes</h3><canvas id="guardrails"></canvas></div>
+        <div class="card"><h3>Model Cost & Token Trend</h3><canvas id="cost"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>RAG, Agent, and Model Health</h2>
+      <p>Pinpoints whether failures are caused by data retrieval, orchestration, model reasoning, policy control, or downstream workflow integration.</p>
+      <div class="tiles">
+        <div class="tile"><span>Retrieval Hit Rate</span><b>91%</b><p class="small">Target 95%</p></div><div class="tile"><span>Context Freshness</span><b>84%</b><p class="small">Watch: portfolio docs</p></div><div class="tile"><span>Tool Success</span><b>96.2%</b><p class="small">CRM + profile tools</p></div><div class="tile"><span>Hallucination Rate</span><b>1.8%</b><p class="small">Target &lt;1%</p></div><div class="tile"><span>Human Escalation</span><b>2.0%</b><p class="small">Within threshold</p></div><div class="tile"><span>p95 Latency</span><b>8.4s</b><p class="small">Target &lt;7s</p></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><h3>Failure Taxonomy</h3><div class="metric-list"><div class="metric-row"><b>Retrieval miss</b><span>32 incidents</span></div><div class="metric-row"><b>Policy over-block</b><span>18 incidents</span></div><div class="metric-row"><b>Low confidence answer</b><span>27 incidents</span></div><div class="metric-row"><b>Tool timeout</b><span>11 incidents</span></div><div class="metric-row"><b>Advisor correction</b><span>41 feedback items</span></div></div></div>
+        <div class="card"><h3>Model Routing</h3><div class="metric-list"><div class="metric-row"><b>Fast route</b><span>42% of sessions</span></div><div class="metric-row"><b>Reasoning route</b><span>37% of sessions</span></div><div class="metric-row"><b>RAG-heavy route</b><span>16% of sessions</span></div><div class="metric-row"><b>Human-review route</b><span>5% of sessions</span></div><div class="metric-row"><b>Primary optimization</b><span>route selection by risk + complexity</span></div></div></div>
+        <div class="card"><h3>Eval Coverage</h3><div class="metric-list"><div class="metric-row"><b>Golden test set</b><span>460 scenarios</span></div><div class="metric-row"><b>Regression pass rate</b><span>93%</span></div><div class="metric-row"><b>Red-team cases</b><span>84 active prompts</span></div><div class="metric-row"><b>Persona coverage</b><span>FA, CA, Manager, Supervision</span></div><div class="metric-row"><b>Next build gate</b><span>groundedness + citation quality</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h2>Interactive ROI Model</h2>
+      <p>Move the levers to stress-test CitySky annualized value. Defaults are illustrative and conservative.</p>
+      <div class="controls">
+        <div class="control"><b>Advisors using CitySky</b><input id="advisors" type="range" min="5" max="2500" value="500"><span id="advisorsV"></span></div>
+        <div class="control"><b>Hours saved / advisor / week</b><input id="hours" type="range" min="0.25" max="8" step="0.25" value="2.5"><span id="hoursV"></span></div>
+        <div class="control"><b>Loaded cost / hour</b><input id="rate" type="range" min="60" max="300" value="150"><span id="rateV"></span></div>
+        <div class="control"><b>Realization factor</b><input id="real" type="range" min="20" max="90" value="55"><span id="realV"></span></div>
+        <div class="control"><b>AI cost / advisor / year</b><input id="costInput" type="range" min="500" max="12000" step="100" value="3500"><span id="costV"></span></div>
+      </div>
+      <div class="roi"><div class="card kpi"><div class="label">Gross Value</div><div class="num" id="gross"></div></div><div class="card kpi"><div class="label">Realized Value</div><div class="num" id="realized"></div></div><div class="card kpi"><div class="label">AI Investment</div><div class="num" id="invest"></div></div><div class="card kpi"><div class="label">Net Annual ROI</div><div class="num" id="net"></div></div><div class="card kpi"><div class="label">Return Multiple</div><div class="num" id="multiple"></div></div></div>
+    </div>
+
+    <div class="section card">
+      <h2>CitySky Operating Backlog</h2>
+      <div class="tablewrap"><table><thead><tr><th>Workstream</th><th>Metric</th><th>Current</th><th>Target</th><th>Status</th><th>Owner Lens</th><th>Next Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+
+    <div class="section card">
+      <h2>Data Sources to Wire In</h2>
+      <div class="tablewrap"><table><thead><tr><th>Dashboard Area</th><th>Primary Feed</th><th>Secondary Feed</th><th>Refresh Cadence</th><th>Data Owner</th><th>Control Notes</th></tr></thead><tbody id="sources"></tbody></table></div>
+      <p class="note">This version is fully populated with realistic demo metrics so it does not look empty. Before executive distribution, replace the synthetic values with approved CitySky telemetry, CRM, advisor-platform, model-gateway, observability, guardrail, and governance data.</p>
+    </div>
+
+    <div class="footer">CitySky dashboard template · business metrics + AI observability · static GitHub Pages-ready single file.</div>
+  </div>
+<script>
+const gridColor='rgba(170,210,245,.12)', tickColor='#9eb4ca';Chart.defaults.color=tickColor;Chart.defaults.borderColor=gridColor;Chart.defaults.font.family='Inter, system-ui, sans-serif';function chart(id,type,data,options={}){return new Chart(document.getElementById(id),{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12}}},scales:type==='doughnut'?{}:{y:{grid:{color:gridColor}},x:{grid:{display:false}}},...options}})}
+chart('adoption','bar',{labels:['Pilot','Early Adopters','Scaled Advisors','Managers'],datasets:[{label:'Weekly active %',data:[92,78,61,69]}]});
+chart('funnel','bar',{labels:['Sessions','Accepted insights','CRM updates','Client follow-ups','Opportunities'],datasets:[{label:'Count',data:[1240,820,610,380,96]}]});
+chart('nnia','line',{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{label:'Influenced NNIA $M',data:[2.1,3.7,5.6,8.9,13.2,18.4],tension:.35}]});
+chart('service','bar',{labels:['Meeting prep','Summary','Research','Follow-up','Supervision'],datasets:[{label:'Hours saved',data:[420,310,250,190,120]}]});
+chart('latency','bar',{labels:['STT','Intent','Retrieval','LLM','Guardrail','UI'],datasets:[{label:'p50 sec',data:[1.2,.4,.8,2.9,.5,.2]},{label:'p95 sec',data:[3.4,1.1,2.3,7.8,1.4,.8]}]});
+chart('quality','radar',{labels:['Groundedness','Relevance','Completeness','Tone','Policy Fit','Citation Quality'],datasets:[{label:'Current',data:[87,91,82,94,89,78]},{label:'Target',data:[92,92,88,95,95,90]}]},{scales:{r:{grid:{color:gridColor},angleLines:{color:gridColor},pointLabels:{color:'#cfe9ff'},suggestedMin:60,suggestedMax:100}}});
+chart('guardrails','doughnut',{labels:['Passed','PII Redacted','Policy Blocked','Human Review'],datasets:[{data:[89,6,3,2]}]});
+chart('cost','line',{labels:['W1','W2','W3','W4','W5','W6'],datasets:[{label:'Tokens M',data:[4.2,5.1,5.8,6.4,7.2,8.0],tension:.35},{label:'Cost $K',data:[8.1,9.4,10.2,11.8,13.1,14.3],tension:.35}]});
+const rows=[['Adoption','Weekly active advisors','82%','85%','green','Product / enablement','Expand office-hour training and manager nudges'],['Engagement','Actions per active advisor','7.4','10.0','yellow','Advisor workflow','Add prompt shortcuts for meeting prep and follow-up'],['Quality','Grounded response rate','87%','92%','yellow','Evals / RAG','Improve source ranking and citation threshold'],['Safety','Guardrail pass rate','89%','95%','yellow','Risk / controls','Reduce false positives while preserving policy blocks'],['Reliability','Successful session completion','96.2%','98.5%','green','Platform','Add retry logic for CRM and profile tool calls'],['Latency','p95 end-to-end response','8.4s','<7.0s','yellow','Tech / model routing','Route low-risk queries to fast path'],['Cost','Cost per completed session','$0.86','<$0.70','yellow','AI FinOps','Cache common context and tune max tokens'],['Governance','Human-review escalations','2.0%','<3.0%','green','Compliance','Maintain review queue SLA and sampled QA'],['Business','NNIA influenced pipeline','$18.4M','TBD','blue','Business attribution','Align attribution model with Wealth leadership'],['Scale','Eligible advisor onboarding','5 pilot / 50 next','250+','purple','Product + Tech','Prepare MVP++ readiness gates']];
+document.getElementById('tbody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4]}">${r[4]==='green'?'On track':r[4]==='blue'?'Baseline':r[4]==='purple'?'Planned':'Watch'}</span></td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('');
+const src=[['Adoption','CitySky application events','Advisor entitlement roster','Daily','Product Analytics','No PII in dashboard layer'],['Workflow conversion','CRM activity logs','Advisor feedback events','Daily','Business Product','Use aggregated activity only'],['NNIA influence','Opportunity pipeline','Client/advisor interaction markers','Weekly','Wealth Analytics','Treat as influence, not causal attribution'],['Latency + reliability','Model gateway telemetry','APM / logs','Near real time','AI Platform','Mask request payloads'],['Quality + evals','Evaluation harness','Advisor thumbs-up/down','Per release + daily sample','Evals Team','Version prompts, models, and test sets'],['Guardrails','Lakera / policy engine logs','Human review queue','Near real time','Risk + Controls','Separate false positive and true block rates'],['Cost + tokens','Model gateway billing','Token accounting','Daily','AI FinOps','Show unit cost per completed task'],['Governance','ODD / NAC / MRM artifacts','Issue tracker','Weekly','Program Governance','Dashboard should show status, not restricted docs']];
+document.getElementById('sources').innerHTML=src.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+function money(n){return n>=1e6?'$'+(n/1e6).toFixed(1)+'M':'$'+Math.round(n/1e3)+'K'}function calc(){let a=+advisors.value,h=+hours.value,r=+rate.value,realv=+real.value/100,c=+costInput.value;let g=a*h*48*r,rv=g*realv,inv=a*c,netv=rv-inv,mult=rv/inv;advisorsV.textContent=a;hoursV.textContent=h;rateV.textContent='$'+r;realV.textContent=Math.round(realv*100)+'%';costV.textContent='$'+c;gross.textContent=money(g);realized.textContent=money(rv);invest.textContent=money(inv);net.textContent=money(netv);multiple.textContent=mult.toFixed(1)+'x'}['advisors','hours','rate','real','costInput'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
